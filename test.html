@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sujal Nandgaonkar — Network Engineer</title>
+  <meta name="description" content="Portfolio of Sujal Nandgaonkar — Network Engineer. Cisco CCNA, troubleshooting, OLT, LibreNMS, Zabbix, Cacti." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       DESIGN TOKENS & BASE
+       ========================= */
+    :root{
+      --bg: #071029;
+      --panel: #0f1724;
+      --muted: #9fb4c9;
+      --text: #e9f3fb;
+      --primary: #20c0d8;   /* teal */
+      --accent: #ffd166;    /* gold */
+      --glass: rgba(255,255,255,0.03);
+      --shadow: 0 12px 40px rgba(2,6,23,0.6);
+      --radius:14px;
+      --maxw:1200px;
+    }
+    :root.light{
+      --bg: #f7fafc;
+      --panel: #ffffff;
+      --muted: #55637a;
+      --text: #061022;
+      --primary: #0ea5e9;
+      --accent: #f59e0b;
+      --glass: rgba(10,20,30,0.02);
+      --shadow: 0 10px 30px rgba(2,6,23,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      min-height:100vh; background:var(--bg); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      background-image:
+        radial-gradient(900px 400px at 10% 0%, rgba(32,192,216,0.04), transparent 26%),
+        radial-gradient(800px 350px at 95% 0%, rgba(255,209,102,0.02), transparent 20%);
+    }
+
+    a{color:inherit}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+    small{font-size:13px; color:var(--muted)}
+
+    /* =========================
+       NAVBAR
+       ========================= */
+    header{position:sticky; top:14px; z-index:120; pointer-events:auto}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      margin:0 auto; padding:12px; max-width:var(--maxw);
+      background:linear-gradient(180deg,var(--panel), color-mix(in srgb,var(--panel) 70%, transparent));
+      border-radius:18px; box-shadow:var(--shadow);
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+      background:linear-gradient(135deg,var(--primary), color-mix(in srgb,var(--primary) 60%, var(--accent)));
+      color:var(--panel); box-shadow:0 10px 30px rgba(2,6,23,0.28)}
+    nav ul{display:flex; gap:12px; list-style:none; padding:0; margin:0; align-items:center}
+    nav a{padding:8px 10px;border-radius:10px;color:var(--muted); font-weight:600}
+    nav a.active{background:var(--glass); color:var(--text)}
+    .nav-actions{display:flex; gap:10px; align-items:center}
+
+    /* small screen */
+    @media(max-width:860px){
+      nav ul{display:none}
+      .nav{padding:10px}
+    }
+
+    /* =========================
+       HERO (Balanced layout)
+       ========================= */
+    .hero{padding:72px 0 26px}
+    .hero-grid{display:grid; gap:22px; align-items:start}
+    @media(min-width:980px){ .hero-grid{grid-template-columns: 1fr 360px} }
+
+    .hero-left .eyebrow{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 20%, transparent), transparent); color:var(--text); font-weight:700}
+    .title{font-size:clamp(28px,5vw,44px); line-height:1.02; margin-top:8px}
+    .title .name{color:var(--accent)}
+    .subtitle{margin-top:12px;color:var(--muted); max-width:62ch}
+    .hero-ctas{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:999px; font-weight:800; border:0; cursor:pointer;
+      background:linear-gradient(90deg,var(--primary), color-mix(in srgb,var(--primary) 60%, var(--accent)));
+      color:var(--panel); box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+    }
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid color-mix(in srgb,var(--text) 8%, transparent); box-shadow:none}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px dashed color-mix(in srgb,var(--muted) 8%, transparent)}
+
+    /* PROFILE CARD (right panel) */
+    .profile-card{background:var(--panel); padding:22px;border-radius:12px; box-shadow:var(--shadow); text-align:center; position:relative}
+    .avatar{width:140px;height:140px;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:var(--panel); font-weight:800;
+      background:linear-gradient(180deg,var(--primary), color-mix(in srgb,var(--primary) 60%, var(--accent))); border:6px solid var(--panel)}
+    .profile-card h3{margin-top:12px;margin-bottom:4px}
+    .profile-card small{display:block;margin-bottom:12px;color:var(--muted)}
+
+    .chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--primary) 12%, transparent); color:var(--muted); font-weight:700; font-size:13px}
+
+    .profile-actions{display:flex; gap:10px; justify-content:center; margin-top:12px}
+
+    /* KPI row */
+    .kpi-row{display:flex; gap:12px; margin-top:18px; justify-content:center}
+    .kpi{flex:1; min-width:110px; padding:18px; border-radius:12px; text-align:center; background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 8%, transparent), transparent)}
+    .kpi strong{display:block; font-size:20px; color:var(--primary)}
+
+    /* =========================
+       TWO-COLUMN SECTIONS (About + Facts)
+       ========================= */
+    .two-col{display:grid; gap:18px}
+    @media(min-width:900px){ .two-col{grid-template-columns:1fr 360px} }
+
+    .card{background:var(--panel); padding:18px; border-radius:12px; box-shadow:var(--shadow)}
+    .section-title{color:var(--primary); margin-bottom:12px; font-weight:800}
+
+    .about-list{display:grid; gap:12px; margin-top:12px}
+    .about-grid{display:grid; gap:12px}
+    @media(min-width:900px){ .about-grid{grid-template-columns:1fr 1fr} }
+
+    /* projects grid */
+    .projects-header{display:flex;align-items:center;justify-content:space-between; gap:12px}
+    .filters{display:flex; gap:8px; flex-wrap:wrap}
+    .filter-btn{padding:8px 10px;border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,var(--muted) 8%, transparent); color:var(--muted); cursor:pointer}
+    .filter-btn.active{background:linear-gradient(90deg,var(--primary), color-mix(in srgb,var(--primary) 40%, var(--accent))); color:var(--panel)}
+
+    .projects-grid{display:grid; gap:14px; margin-top:12px}
+    @media(min-width:980px){ .projects-grid{grid-template-columns:repeat(3,1fr)} }
+    .project-card{border-radius:10px; overflow:hidden; border:1px solid color-mix(in srgb,var(--primary) 6%, transparent); cursor:pointer; background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 5%, transparent), transparent)}
+    .project-thumb{height:150px; display:grid; place-items:center; font-weight:800; color:var(--muted)}
+
+    /* modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.6); display:grid; place-items:center; z-index:240; pointer-events:none; opacity:0; transition:opacity .18s}
+    .modal{width:min(920px,94vw); background:var(--panel); padding:18px; border-radius:12px; box-shadow:var(--shadow); transform:translateY(12px)}
+    .modal-backdrop.open{opacity:1; pointer-events:auto}
+
+    /* testimonials */
+    .test-wrap{position:relative; overflow:hidden}
+    .test-list{display:flex; gap:16px; transition:transform .5s ease}
+    .test-card{min-width:100%; padding:18px; border-radius:10px; background:var(--panel); box-shadow:var(--shadow)}
+    .test-controls{display:flex; gap:8px; justify-content:center; margin-top:12px}
+    .dot{width:10px;height:10px;border-radius:50%; background:color-mix(in srgb,var(--muted) 14%, transparent); cursor:pointer}
+    .dot.active{background:var(--primary)}
+
+    /* contact grid */
+    .contact-grid{display:grid; gap:18px}
+    @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 360px} }
+    input, textarea { width:100%; padding:12px; border-radius:8px; border:1px solid color-mix(in srgb,var(--muted) 8%, transparent); background:transparent; color:var(--text) }
+    textarea{min-height:120px; resize:vertical}
+
+    footer{padding:28px 0;text-align:center;color:var(--muted); font-size:14px}
+
+    /* reveal util */
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1; transform:none}
+
+    /* responsive tweaks */
+    @media(max-width:880px){
+      .hero-grid{grid-template-columns:1fr}
+      .avatar{width:110px;height:110px}
+      .kpi-row{flex-direction:column; align-items:stretch}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="nav container" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SN</div>
+        <div>
+          <div style="font-weight:700">Sujal N.</div>
+          <small style="display:block; color:var(--muted)">Network Engineer</small>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul id="menu" style="display:flex;align-items:center;gap:8px">
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="btn secondary" aria-pressed="false" title="Toggle theme">Dark</button>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow"><span class="eyebrow-text">Network Engineer • CCNA (2024)</span></div>
+          <h1 class="title">Hi, I'm <span class="name"> <span id="typedName"></span> </span></h1>
+          <p class="subtitle">I design, deploy and operate secure, reliable networks. Specialty areas: Cisco switching, OLT provisioning, monitoring (LibreNMS, Zabbix, Cacti) and fast incident response.</p>
+
+          <div class="hero-ctas">
+            <button class="btn" id="viewProjectsBtn">View Projects</button>
+            <a class="btn secondary" href="mailto:nandgaonkarsujal777@gmail.com">Email</a>
+            <a class="btn ghost" href="resume.pdf" download>Download CV</a>
+          </div>
+
+          <div class="kpi-row" aria-hidden="true">
+            <div class="kpi">
+              <strong id="cntExp">0</strong>
+              <small>Years</small>
+            </div>
+            <div class="kpi">
+              <strong id="cntProj">0</strong>
+              <small>Projects</small>
+            </div>
+            <div class="kpi">
+              <strong id="cntSkill">0</strong>
+              <small>Skills</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Profile card">
+          <div class="avatar" aria-hidden="true">SN</div>
+          <h3>Sujal Nandgaonkar</h3>
+          <small>Mumbai, India · Open to opportunities</small>
+
+          <div style="margin-top:10px; text-align:center">
+            <div style="font-size:13px; color:var(--muted)">Email</div>
+            <div style="font-weight:700">nandgaonkarsujal777@gmail.com</div>
+            <div style="margin-top:8px; font-size:13px; color:var(--muted)">Phone</div>
+            <div style="font-weight:700">+91 8828058688</div>
+          </div>
+
+          <div class="chips" style="margin-top:12px">
+            <div class="chip">LibreNMS</div>
+            <div class="chip">Zabbix</div>
+            <div class="chip">Cacti</div>
+            <div class="chip">Putty</div>
+            <div class="chip">WinMTR</div>
+          </div>
+
+          <div class="profile-actions" style="margin-top:14px">
+            <a class="btn ghost" href="resume.pdf" download>Download CV</a>
+            <a class="btn" href="https://wa.me/918828058688" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT (two-column) -->
+    <section id="about" class="reveal">
+      <div class="container two-col">
+        <div class="card">
+          <h2 class="section-title">About</h2>
+          <p><strong>Career Objective:</strong> To secure a challenging position in a reputable organization to expand my learnings, knowledge, and skills.</p>
+          <p style="margin-top:8px">I bring hands-on experience resolving user tickets, configuring Cisco switches and OLTs, implementing monitoring (LibreNMS / Zabbix / Cacti), and delivering end-user & server support. I focus on reliability, performance and quick incident resolution.</p>
+
+          <div class="about-grid" style="margin-top:14px">
+            <div class="card" style="padding:14px">
+              <strong>Core Responsibilities</strong>
+              <ul style="margin-top:10px">
+                <li>Addressing user tickets regarding hardware, software and networking</li>
+                <li>Ask targeted questions to diagnose problems</li>
+                <li>Remote troubleshooting and support</li>
+                <li>End-user support & seniors support</li>
+              </ul>
+            </div>
+
+            <div class="card" style="padding:14px">
+              <strong>Operations & Maintenance</strong>
+              <ul style="margin-top:10px">
+                <li>Maintenance of Laptops, Desktops, Mac/Apple devices</li>
+                <li>Routers, switches, servers, printers, scanners</li>
+                <li>Backups & Restoration; Inventory Management; vendor coordination</li>
+                <li>Basic knowledge of Firewalls & Security; Basic Server and AD Knowledge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 style="color:var(--primary)">Quick Facts</h3>
+          <div style="margin-top:8px"><small class="small muted"><strong>Work:</strong></small><div>Threesa Infoway Pvt. Ltd. — Network Engineer (2020–Present)</div></div>
+          <div style="margin-top:8px"><small class="small muted"><strong>Certification:</strong></small><div>Cisco CCNA (2024)</div></div>
+          <div style="margin-top:8px"><small class="small muted"><strong>Study:</strong></small><div>BCom — University of Mumbai (2023–Present)</div></div>
+
+          <hr style="margin:12px 0;border:0;height:1px;background:color-mix(in srgb,var(--muted) 8%, transparent)">
+
+          <h4 class="small muted">Languages</h4>
+          <div class="small">English — Professional Working Proficiency</div>
+          <div class="small">Marathi — Full Professional Proficiency</div>
+          <div class="small">Hindi — Full Professional Proficiency</div>
+
+          <h4 class="small muted" style="margin-top:12px">Interests</h4>
+          <div class="chips" style="margin-top:8px">
+            <div class="chip">Kabaddi</div>
+            <div class="chip">Cricket</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="card" style="margin-top:12px">
+          <h3>Network Engineer — Threesa Infoway Pvt. Ltd.</h3>
+          <small class="small muted">2020 — Present</small>
+          <div style="margin-top:12px">
+            <ul>
+              <li>Addressing user tickets regarding hardware, software and networking</li>
+              <li>Ask targeted questions to diagnose problems</li>
+              <li>Remote troubleshooting and support</li>
+              <li>End-user & Senior support</li>
+              <li>Maintenance of Laptops, Desktop, Mac, Apple, routers, servers, Printers, Scanners</li>
+              <li>Troubleshooting & Installation; Inventory Management; vendor coordination</li>
+              <li>Backups & Restoration; Basic Knowledge of Firewalls & Security; Basic Server and AD Knowledge</li>
+            </ul>
+          </div>
+          <div style="margin-top:10px; color:var(--muted)"><strong>Tools:</strong> LibreNMS · Putty · WinBOX · WinMTR · Zabbix · Cacti · Cisco switches · OLT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="grid cols-3" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px">
+          <div class="card"><h3>Cisco & Switch Config</h3><div>VLANs, trunking, QoS, secure device configuration (Cisco IOS).</div></div>
+          <div class="card"><h3>OLT & Fiber</h3><div>OLT provisioning, subscriber management, profile optimization.</div></div>
+          <div class="card"><h3>Monitoring</h3><div>LibreNMS, Zabbix, Cacti — discovery, alerts, dashboards.</div></div>
+          <div class="card"><h3>End-User & Server Support</h3><div>Remote support, backups & restores, AD basics, printers/scanners.</div></div>
+          <div class="card"><h3>Security Basics</h3><div>Firewall fundamentals, backup strategy, vendor coordination for patches.</div></div>
+          <div class="card"><h3>Soft Skills</h3><div>Problem solving, communication, teamwork, vendor & inventory management.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px">
+          <div class="card"><h3>Bachelor of Commerce</h3><small class="small muted">University of Mumbai · 2023 – Present</small></div>
+          <div class="card"><h3>HSC</h3><small class="small muted">Shree Jaya Anand Commerce & Science Senior College · 2021 – 2022</small></div>
+          <div class="card"><h3>SSC</h3><small class="small muted">Shreerang Vidyalaya · 2019 – 2020</small></div>
+          <div class="card"><h3>Cisco CCNA</h3><small class="small muted">2024</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="projects-header">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="filters" role="toolbar" aria-label="Project filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="network">Network</button>
+            <button class="filter-btn" data-filter="monitoring">Monitoring</button>
+            <button class="filter-btn" data-filter="support">Support</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project cards -->
+          <article class="project-card" data-cat="network" tabindex="0" data-title="Cisco Switch Configuration & VLAN Segmentation">
+            <div class="project-thumb">Cisco Switch Config & VLANs</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">Cisco Switch Config & VLAN Segmentation</div>
+              <div class="small muted" style="margin-top:6px">Implemented secure VLANs, trunking and QoS to optimize traffic between departments.</div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="monitoring" tabindex="0" data-title="LibreNMS Rollout">
+            <div class="project-thumb">LibreNMS Rollout</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">LibreNMS Rollout</div>
+              <div class="small muted" style="margin-top:6px">Device discovery, alerts, dashboards to reduce downtime and MTTR.</div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="support" tabindex="0" data-title="Remote Troubleshooting Framework">
+            <div class="project-thumb">Remote Troubleshooting</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">Remote Troubleshooting & End-User Support</div>
+              <div class="small muted" style="margin-top:6px">Standardized triage & remote tools (WinMTR, Putty, WinBOX) for faster resolution.</div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="network" tabindex="0" data-title="OLT Provisioning & Subscriber Management">
+            <div class="project-thumb">OLT Provisioning</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">OLT Provisioning & Subscriber Mgmt</div>
+              <div class="small muted" style="margin-top:6px">Provisioned subscribers and optimized OLT profiles for stable distribution.</div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="monitoring" tabindex="0" data-title="Zabbix & Cacti Capacity Planning">
+            <div class="project-thumb">Zabbix & Cacti Graphing</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">Zabbix & Cacti Graphing</div>
+              <div class="small muted" style="margin-top:6px">Built graphs to track utilization and plan upgrades ahead of demand.</div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="support" tabindex="0" data-title="Backups & Restoration Playbooks">
+            <div class="project-thumb">Backups & Restoration</div>
+            <div style="padding:12px;background:var(--panel)">
+              <div style="font-weight:700">Backups & Restoration Playbooks</div>
+              <div class="small muted" style="margin-top:6px">Standardized backup cadence and recovery checks for endpoints and configs.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button id="modalClose" style="float:right;background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer" aria-label="Close modal">✖</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" class="small muted" style="margin-top:6px"></p>
+        <div id="modalImage" style="margin-top:12px;border-radius:8px;height:220px;background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(255,255,255,0.02));display:grid;place-items:center;color:var(--muted)">Project screenshot placeholder</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a id="modalAction" class="btn" href="#contact">Discuss Project</a>
+          <a class="btn secondary" id="modalDemo" href="#">Request Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="test-wrap card" aria-live="polite">
+          <div class="test-list" id="testList" style="transform:translateX(0)">
+            <div class="test-card">
+              <p style="font-style:italic">“Sujal resolved a critical outage quickly and communicated clearly throughout.”</p>
+              <div class="small muted">— Team Lead</div>
+            </div>
+            <div class="test-card">
+              <p style="font-style:italic">“Highly dependable with excellent troubleshooting skills and documentation.”</p>
+              <div class="small muted">— Manager</div>
+            </div>
+            <div class="test-card">
+              <p style="font-style:italic">“Great teamwork and vendor coordination — highly recommended.”</p>
+              <div class="small muted">— Colleague</div>
+            </div>
+          </div>
+
+          <div class="test-controls" aria-hidden="false">
+            <button class="dot active" data-index="0" aria-label="Testimonial 1"></button>
+            <button class="dot" data-index="1" aria-label="Testimonial 2"></button>
+            <button class="dot" data-index="2" aria-label="Testimonial 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid" style="margin-top:12px">
+          <form id="contactForm" class="card" autocomplete="on" aria-label="Contact form">
+            <label class="small muted">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+            <label class="small muted">Email</label>
+            <input id="email" type="email" name="email" placeholder="you@example.com" required />
+            <label class="small muted">Subject</label>
+            <input id="subject" name="subject" placeholder="Subject" required />
+            <label class="small muted">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+              <button type="submit" class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11l18-8-8 18-2-7-8-3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Send Message</button>
+              <a class="btn secondary" href="mailto:nandgaonkarsujal777@gmail.com?subject=Project%20Inquiry">Email Directly</a>
+              <a class="btn secondary" href="https://wa.me/918828058688" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+
+            <p id="formStatus" class="small muted" style="margin-top:8px"></p>
+          </form>
+
+          <aside class="card" aria-label="Contact details">
+            <h3 style="color:var(--primary)">Get in touch</h3>
+            <p class="small muted">Email</p><p>nandgaonkarsujal777@gmail.com</p>
+            <p class="small muted" style="margin-top:10px">Phone</p><p>+91 8828058688</p>
+
+            <hr style="margin:12px 0;border:0;height:1px;background:color-mix(in srgb,var(--muted) 6%, transparent)">
+
+            <h4 class="small muted">Languages</h4>
+            <div class="small">English — Professional Working Proficiency</div>
+            <div class="small">Marathi — Full Professional Proficiency</div>
+            <div class="small">Hindi — Full Professional Proficiency</div>
+
+            <h4 class="small muted" style="margin-top:12px">Interests</h4>
+            <div class="chips" style="margin-top:8px">
+              <div class="chip">Kabaddi</div>
+              <div class="chip">Cricket</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div class="small muted">© <span id="year"></span> Sujal Nandgaonkar — Securing networks, building reliability.</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       SCRIPTS
+       ========================= -->
+  <script>
+    // TYPED NAME
+    (function typedName(){
+      const name = "Sujal Nandgaonkar";
+      const el = document.getElementById('typedName');
+      let i = 0;
+      function step(){ if(i < name.length){ el.textContent += name[i++]; setTimeout(step, 70); } }
+      step();
+    })();
+
+    // COUNTERS
+    (function counters(){
+      function run(id, end, ms){
+        const el = document.getElementById(id); let n = 0;
+        const step = Math.max(1, Math.floor(end/(ms/50)));
+        const t = setInterval(()=>{ n+=step; if(n>=end){ el.textContent = end; clearInterval(t) } else el.textContent = n }, 50);
+      }
+      setTimeout(()=>{ run('cntExp', 5, 1200); run('cntProj', 18, 1200); run('cntSkill', 12, 1200) }, 500);
+    })();
+
+    // REVEAL ON SCROLL + NAV SPY
+    (function scrollRevealAndSpy(){
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('#menu a');
+
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible','reveal');
+            const id = entry.target.id;
+            if(id){
+              links.forEach(a=>a.classList.remove('active'));
+              const active = document.querySelector(`#menu a[href="#${id}"]`);
+              if(active) active.classList.add('active');
+            }
+          }
+        });
+      }, {threshold: 0.28});
+
+      sections.forEach(s=> io.observe(s));
+    })();
+
+    // THEME TOGGLE (persist)
+    (function themeToggle(){
+      const btn = document.getElementById('themeBtn');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('site-theme');
+      if(saved === 'light'){ root.classList.add('light'); btn.textContent='Light'; root.style.transition='background .3s'; }
+      btn.addEventListener('click', ()=>{
+        const isLight = root.classList.toggle('light');
+        btn.textContent = isLight ? 'Light' : 'Dark';
+        localStorage.setItem('site-theme', isLight ? 'light' : 'dark');
+      });
+    })();
+
+    // PROJECT FILTERS + MODAL
+    (function projects(){
+      const filters = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+      const backdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalImage = document.getElementById('modalImage');
+      const modalClose = document.getElementById('modalClose');
+
+      filters.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          filters.forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          cards.forEach(c=>{
+            const cat = c.dataset.cat;
+            c.style.display = (f === 'all' || f === cat) ? '' : 'none';
+          });
+        });
+      });
+
+      // open modal on click or Enter/Space
+      cards.forEach(c=>{
+        c.addEventListener('click', ()=> openModalFromCard(c));
+        c.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') openModalFromCard(c) });
+      });
+
+      function openModalFromCard(card){
+        const title = card.dataset.title || card.querySelector('.project-thumb').innerText;
+        const descEl = card.querySelector('.small');
+        const desc = descEl ? descEl.innerText : '';
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalImage.textContent = title + " — screenshot placeholder (replace with image)";
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(){
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+      document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeModal(); });
+    })();
+
+    // TESTIMONIALS CAROUSEL
+    (function testimonials(){
+      const list = document.getElementById('testList');
+      if(!list) return;
+      const dots = document.querySelectorAll('.dot');
+      let idx = 0;
+      function show(i){ list.style.transform = `translateX(-${i*100}%)`; dots.forEach(d=>d.classList.remove('active')); if(dots[i]) dots[i].classList.add('active'); idx=i }
+      dots.forEach(d=>d.addEventListener('click', ()=> show(Number(d.dataset.index))));
+      setInterval(()=> { idx = (idx+1) % dots.length; show(idx) }, 5000);
+    })();
+
+    // CONTACT FORM (mailto fallback)
+    (function contactForm(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      if(!form) return;
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const subject = form.subject.value.trim();
+        const message = form.message.value.trim();
+        if(!name || !email || !subject || !message){
+          status.textContent = 'Please fill in all fields.';
+          return;
+        }
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:nandgaonkarsujal777@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+        status.textContent = 'Opening your email client...';
+      });
+    })();
+
+    // VIEW PROJECTS QUICK BUTTON
+    (function quickBtn(){
+      const b = document.getElementById('viewProjectsBtn');
+      if(b) b.addEventListener('click', ()=> document.getElementById('projects').scrollIntoView({behavior:'smooth'}));
+    })();
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
